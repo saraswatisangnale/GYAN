@@ -3,7 +3,7 @@ on: [push, pull_request]
 jobs:
   backend:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: backend } }
+    defaults: { run: { working-directory: gyan/backend } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,7 +12,7 @@ jobs:
       - run: python -m pytest -q
   frontend:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: frontend } }
+    defaults: { run: { working-directory: gyan/frontend } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

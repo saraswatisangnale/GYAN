@@ -4,22 +4,22 @@
     {
       "label": "Backend (FastAPI :8000)",
       "type": "shell",
-      "command": "${workspaceFolder}/aether/backend/.venv/Scripts/python.exe",
+      "command": "${workspaceFolder}/gyan/backend/.venv/Scripts/python.exe",
       "args": ["-m", "uvicorn", "app.main:app", "--reload", "--port", "8000", "--no-access-log"],
-      "options": { "cwd": "${workspaceFolder}/aether/backend" },
+      "options": { "cwd": "${workspaceFolder}/gyan/backend" },
       "isBackground": true,
       "problemMatcher": [],
-      "presentation": { "group": "aether", "panel": "dedicated" }
+      "presentation": { "group": "gyan", "panel": "dedicated" }
     },
     {
       "label": "Frontend (Vite :5173)",
       "type": "shell",
       "command": "npm",
       "args": ["run", "dev"],
-      "options": { "cwd": "${workspaceFolder}/aether/frontend" },
+      "options": { "cwd": "${workspaceFolder}/gyan/frontend" },
       "isBackground": true,
       "problemMatcher": [],
-      "presentation": { "group": "aether", "panel": "dedicated" }
+      "presentation": { "group": "gyan", "panel": "dedicated" }
     },
     {
       "label": "Run chatbot",
@@ -31,9 +31,9 @@
     {
       "label": "Backend tests",
       "type": "shell",
-      "command": "${workspaceFolder}/aether/backend/.venv/Scripts/python.exe",
+      "command": "${workspaceFolder}/gyan/backend/.venv/Scripts/python.exe",
       "args": ["-m", "pytest", "-q"],
-      "options": { "cwd": "${workspaceFolder}/aether/backend" },
+      "options": { "cwd": "${workspaceFolder}/gyan/backend" },
       "problemMatcher": [],
       "group": "test"
     }

@@ -12,13 +12,13 @@ See [docs/STATUS.md](docs/STATUS.md) for what is implemented, partial and planne
 
 ## Run in VS Code (Windows)
 
-1. In VS Code: **File → Open Folder…** → `C:\Users\saraswati\AETHER`.
+1. In VS Code: **File → Open Folder…** → `C:\Users\saraswati\GYAN`.
 2. Press **Ctrl+Shift+B**. This runs the "Run chatbot" task: backend on :8000 and frontend on :5173.
 3. Open http://localhost:5173.
 
 Stop it with the trash-can icon on each terminal. Run the tests with **Terminal → Run Task… → Backend tests**.
 To debug the backend with breakpoints, use **Run and Debug → Debug backend (FastAPI)** (needs the Python extension).
-The Groq key and model are set in `aether/backend/.env` (never commit that file).
+The Groq key and model are set in `gyan/backend/.env` (never commit that file).
 
 ## Quick start (Windows, PowerShell)
 

@@ -1,0 +1,2 @@
+# Only needed when AETHER_DATABASE_URL points at PostgreSQL (used in the Docker image).
+psycopg[binary]==3.2.10

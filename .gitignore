@@ -1,0 +1,14 @@
+# Secrets and local machine settings
+.env
+.claude/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo

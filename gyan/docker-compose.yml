@@ -1,0 +1,36 @@
+# Production-like local stack: PostgreSQL + FastAPI + nginx-served SPA on http://localhost:8080
+# Uses the offline echo provider unless you set AETHER_LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: aether
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aether-dev-only}
+      POSTGRES_DB: aether
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aether"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      AETHER_ENV: prod
+      AETHER_DATABASE_URL: postgresql+psycopg://aether:${POSTGRES_PASSWORD:-aether-dev-only}@db:5432/aether
+      AETHER_LLM_PROVIDER: ${AETHER_LLM_PROVIDER:-offline-echo}
+      AETHER_ANTHROPIC_MODEL: ${AETHER_ANTHROPIC_MODEL:-claude-opus-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AETHER_CORS_ORIGINS: '["http://localhost:8080"]'
+      # Set to true once served over HTTPS.
+      AETHER_COOKIE_SECURE: "false"
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:

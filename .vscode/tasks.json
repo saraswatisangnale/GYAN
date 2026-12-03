@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend (FastAPI :8000)",
+      "type": "shell",
+      "command": "${workspaceFolder}/aether/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--reload", "--port", "8000", "--no-access-log"],
+      "options": { "cwd": "${workspaceFolder}/aether/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "aether", "panel": "dedicated" }
+    },
+    {
+      "label": "Frontend (Vite :5173)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}/aether/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "aether", "panel": "dedicated" }
+    },
+    {
+      "label": "Run chatbot",
+      "dependsOn": ["Backend (FastAPI :8000)", "Frontend (Vite :5173)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Backend tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/aether/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "-q"],
+      "options": { "cwd": "${workspaceFolder}/aether/backend" },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

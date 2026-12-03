@@ -1,0 +1,14 @@
+# Runtime dependencies (pinned; verified installed together on 2026-12-03, Python 3.10)
+fastapi==0.162.5
+starlette==1.7.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.15.0
+SQLAlchemy==2.0.58
+alembic==1.20.1
+anthropic==2.16.0
+# jiter is an anthropic dependency. 0.11.1 is pinned because the newest wheel's DLL was
+# blocked by Windows Application Control on the dev machine; 0.11.1 loads and satisfies anthropic.
+jiter==0.11.1
+# Used directly by the Groq (OpenAI-compatible) provider; also an anthropic dependency.
+httpx==0.29.0
